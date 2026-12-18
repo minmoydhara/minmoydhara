@@ -16,10 +16,32 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(pointer: fine)').matches;
 const $ = s => document.querySelector(s);
 
+// ---- Theme toggle (always defaults to browser preference on load)
+const root = document.documentElement;
+const themeToggle = $('#themeToggle');
+const systemLight = matchMedia('(prefers-color-scheme: light)');
+let manualTheme = false;
+function applyTheme(theme) {
+  root.setAttribute('data-theme', theme);
+  if (themeToggle) {
+    const label = theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.setAttribute('title', label);
+  }
+}
+applyTheme(systemLight.matches ? 'light' : 'dark');
+systemLight.addEventListener('change', e => {
+  if (!manualTheme) applyTheme(e.matches ? 'light' : 'dark');
+});
+themeToggle && themeToggle.addEventListener('click', () => {
+  manualTheme = true;
+  applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+});
+
 // ---- Build work grid + marquee
 $('#workGrid').innerHTML = REELS.map((r, i) => `
-  <article class="reel reveal" data-i="${i}" data-play tabindex="0" role="button" aria-label="Play ${r.title}, ${r.views} views">
-    <img src="${V(r.key)}.jpg" alt="" loading="lazy">
+  <article class="reel skeleton reveal" data-i="${i}" data-play tabindex="0" role="button" aria-label="Play ${r.title}, ${r.views} views">
+    <img src="${V(r.key)}.jpg" alt="" loading="lazy" decoding="async">
     <video muted loop playsinline preload="none" data-src="${V(r.key)}.mp4"></video>
     <span class="reel-tag">${r.tag}</span>
     <div class="reel-info">
@@ -28,8 +50,113 @@ $('#workGrid').innerHTML = REELS.map((r, i) => `
       <div class="reel-meta">${r.client}</div>
     </div>
   </article>`).join('');
-const mq = REELS.map((r, i) => `<div class="mq-item" data-i="${i}" data-play><img src="${V(r.key)}.jpg" alt="" loading="lazy"><b>${r.views}</b></div>`).join('');
+const mq = REELS.map((r, i) => `<div class="mq-item skeleton" data-i="${i}" data-play><img src="${V(r.key)}.jpg" alt="" loading="lazy" decoding="async" draggable="false"><b>${r.views}</b></div>`).join('');
 $('#marquee').innerHTML = mq + mq; // doubled for a seamless loop
+
+// ---- Marquee: infinite auto-scroll + manual drag / swipe / trackpad scroll
+const marqueeEl = document.querySelector('.marquee');
+const marqueeTrack = $('#marquee');
+if (marqueeEl && marqueeTrack) {
+  let mqPaused = false, mqDragging = false, mqMoved = false;
+  let mqStartX = 0, mqStartScroll = 0, mqResumeTimer = null;
+  let mqLastTime = performance.now();
+
+  const pauseBriefly = (ms = 1200) => {
+    mqPaused = true;
+    clearTimeout(mqResumeTimer);
+    mqResumeTimer = setTimeout(() => { mqPaused = false; }, ms);
+  };
+
+  marqueeEl.addEventListener('mouseenter', () => { mqPaused = true; clearTimeout(mqResumeTimer); });
+  marqueeEl.addEventListener('mouseleave', () => {
+    if (!mqDragging) mqPaused = false;
+  });
+
+  // Mouse drag-to-scroll (don't capture pointer on pointerdown so normal clicks hit .mq-item)
+  const onMove = e => {
+    if (!mqDragging) return;
+    const dx = e.clientX - mqStartX;
+    if (Math.abs(dx) > 6) {
+      mqMoved = true;
+      marqueeEl.classList.add('is-dragging');
+    }
+    if (mqMoved) marqueeEl.scrollLeft = mqStartScroll - dx;
+  };
+  const endDrag = () => {
+    if (!mqDragging) return;
+    mqDragging = false;
+    marqueeEl.classList.remove('is-dragging');
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', endDrag);
+    window.removeEventListener('pointercancel', endDrag);
+    pauseBriefly(900);
+  };
+  marqueeEl.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    mqDragging = true;
+    mqMoved = false;
+    mqStartX = e.clientX;
+    mqStartScroll = marqueeEl.scrollLeft;
+    clearTimeout(mqResumeTimer);
+    mqPaused = true;
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+  });
+
+  // Prevent opening a reel modal when the user was dragging
+  marqueeEl.addEventListener('click', e => {
+    if (mqMoved) {
+      e.preventDefault();
+      e.stopPropagation();
+      mqMoved = false;
+    }
+  }, true);
+
+  // Pause auto-scroll briefly on touch or wheel scroll
+  marqueeEl.addEventListener('touchstart', () => pauseBriefly(2000), { passive: true });
+  marqueeEl.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) pauseBriefly(1200);
+  }, { passive: true });
+
+  // Seamless wraparound + smooth auto-scroll
+  const mqLoop = now => {
+    const dt = Math.min(now - mqLastTime, 64);
+    mqLastTime = now;
+    const half = marqueeTrack.scrollWidth / 2;
+    if (half > 0) {
+      if (!mqPaused && !reduced) marqueeEl.scrollLeft += dt * 0.04;
+      if (marqueeEl.scrollLeft >= half) marqueeEl.scrollLeft -= half;
+      else if (marqueeEl.scrollLeft < 0) marqueeEl.scrollLeft += half;
+    }
+    requestAnimationFrame(mqLoop);
+  };
+  requestAnimationFrame(mqLoop);
+}
+
+// ---- Fade out skeleton shimmer once each image / video finishes loading
+document.querySelectorAll('.skeleton img').forEach(img => {
+  const done = () => {
+    img.classList.add('is-loaded');
+    const wrap = img.closest('.skeleton');
+    if (wrap) wrap.classList.add('is-loaded');
+  };
+  if (img.complete && img.naturalWidth > 0) done();
+  else {
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+  }
+});
+const baWrap = $('#ba');
+const baVid = $('#baEdit');
+if (baWrap && baVid) {
+  const baDone = () => baWrap.classList.add('is-loaded');
+  if (baVid.readyState >= 2) baDone();
+  else {
+    baVid.addEventListener('loadeddata', baDone, { once: true });
+    baVid.addEventListener('error', baDone, { once: true });
+  }
+}
 
 // ---- Hover-to-play on reel cards
 document.querySelectorAll('.reel').forEach(card => {
@@ -57,7 +184,6 @@ function openReel(i) {
   $('#modalViews').textContent = `${r.views} views · ${r.tag}`;
   $('#modalTitle').textContent = r.title;
   $('#modalMeta').textContent = r.client + (r.note ? ' — ' + r.note : '');
-  const a = $('#modalLink'); a.hidden = !r.link; if (r.link) a.href = r.link;
   modal.hidden = false; mv.play().catch(() => {});
   lenis && lenis.stop();
   $('.modal-close').focus();
@@ -136,11 +262,8 @@ if (window.Lenis && !reduced) {
   }));
 }
 
-// ---- Nav: hide on scroll down, mobile menu
-const nav = $('.nav'); let lastY = 0;
-addEventListener('scroll', () => {
-  const y = scrollY; nav.classList.toggle('hide', y > lastY && y > 300); lastY = y;
-}, { passive: true });
+// ---- Nav: always fixed, mobile menu
+const nav = $('.nav');
 $('.menu-btn').addEventListener('click', e => {
   const open = nav.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', open);
 });
