@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minmoy Dhara — Short-Form Video Editor</title>
+  <meta name="description" content="Minmoy Dhara edits reels, shorts and YouTube videos for creators and brands. 22M+ views on reels he edited. Premiere Pro, After Effects, Photoshop, AI tools.">
+  <meta property="og:title" content="Minmoy Dhara — Short-Form Video Editor">
+  <meta property="og:description" content="Reels and shorts that people watch till the end. 22M+ views on reels I edited.">
+  <meta property="og:image" content="assets/hero-portrait.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='10' fill='%23ff4d2e'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="cursor" aria-hidden="true"><span class="cursor-label">Play</span></div>
+
+  <nav class="nav" aria-label="Primary">
+    <a href="#top" class="logo"><span class="rec"></span>MINMOY DHARA</a>
+    <div class="nav-links">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#process">Process</a>
+      <a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn btn-sm btn-accent" href="https://wa.me/917890999875?text=Hi%20Minmoy%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <video class="hero-bg" src="assets/video/showreel.mp4" poster="assets/video/showreel.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+    <div class="hero-shade"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="tc mono"><span class="rec"></span>REC <span id="timecode">00:00:00:00</span></p>
+        <h1 class="hero-title" data-split>I cut reels people watch <em>till the end.</em></h1>
+        <p class="hero-sub reveal">Hi, I'm <strong>Minmoy Dhara</strong>, a short-form video editor for creators and brands. Hooks, pacing, captions, motion graphics and sound, done in Premiere Pro and After Effects.</p>
+        <div class="hero-cta reveal">
+          <a href="#work" class="btn btn-accent">See my work</a>
+          <a href="https://wa.me/917890999875?text=Hi%20Minmoy%2C%20I%20saw%20your%20portfolio" class="btn btn-ghost" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <figure class="hero-photo reveal">
+        <img src="assets/hero-portrait.jpg" alt="Minmoy Dhara, video editor" width="800" height="1000">
+        <figcaption class="mono">Video editor · India · Remote</figcaption>
+      </figure>
+    </div>
+    <div class="container stats">
+      <div class="stat reveal"><b data-count="22" data-suffix="M+">0</b><span>views on reels I edited</span></div>
+      <div class="stat reveal"><b data-count="8.9" data-suffix="M" data-dec="1">0</b><span>views on my top reel</span></div>
+      <div class="stat reveal"><b data-count="17" data-suffix="K">0</b><span>YouTube subscribers grown from 0 for a client</span></div>
+      <div class="stat reveal"><b data-count="2024" data-plain>0</b><span>editing since</span></div>
+    </div>
+  </header>
+
+  <!-- MARQUEE -->
+  <section class="marquee" aria-label="Reels I edited">
+    <div class="marquee-track" id="marquee"></div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section" id="work">
+    <div class="container">
+      <p class="label mono reveal">V1 · Selected work</p>
+      <h2 class="h2" data-split>Reels with real numbers</h2>
+      <p class="lead reveal">Tap any reel to watch it with sound. View counts were taken from each creator's page.</p>
+      <div class="work-grid" id="workGrid"></div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section class="section section-alt" id="before-after">
+    <div class="container ba-wrap">
+      <div>
+        <p class="label mono reveal">V2 · Before / After</p>
+        <h2 class="h2" data-split>Raw footage in, scroll-stopper out</h2>
+        <p class="lead reveal">Drag the handle to compare the raw camera file with the final edit for <strong>@apoorva_ppandey</strong> (119K views). Same clip, same moment: captions, b-roll, zooms, colour and sound added.</p>
+        <button class="btn btn-ghost reveal" id="baPlay" data-play>Play both</button>
+        <button class="btn btn-ghost reveal" id="baSound">Sound off</button>
+      </div>
+      <div class="ba reveal" id="ba" style="--x:50%">
+        <video id="baEdit" src="assets/video/ba_edit.mp4" poster="assets/video/apoorva_119K.jpg" muted loop playsinline preload="metadata"></video>
+        <video id="baRaw" class="ba-raw" src="assets/video/ba_raw.mp4" muted loop playsinline preload="metadata"></video>
+        <span class="ba-tag ba-tag-l mono">RAW</span><span class="ba-tag ba-tag-r mono">EDIT</span>
+        <div class="ba-line"><span></span></div>
+        <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Compare raw and edit">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container about">
+      <figure class="about-photo reveal"><img src="assets/about.jpg" alt="Minmoy at his editing desk" width="800" height="1000" loading="lazy"></figure>
+      <div>
+        <p class="label mono reveal">V3 · About</p>
+        <h2 class="h2" data-split>The editor behind the cuts</h2>
+        <p class="lead reveal">I'm Minmoy, a video editor from India working remotely with creators and brands. I've been editing since 2024, and since March 2026 I edit at SL Editz. My reels have crossed 22M+ views for sex-education, health, tech and food creators.</p>
+        <p class="lead reveal">I care about the first 3 seconds, clean pacing and captions people can read on mute.</p>
+        <ol class="timeline">
+          <li class="reveal"><span class="mono">2024</span><div><h3>Started editing</h3><p>Freelance reels and shorts, learning Premiere Pro and After Effects on real client work.</p></div></li>
+          <li class="reveal"><span class="mono">MAR 2026</span><div><h3>Video Editor, SL Editz</h3><p>Reels for creators including @sexetalks: 8.9M, 4.9M and 3.3M view reels.</p></div></li>
+          <li class="reveal"><span class="mono">NOW</span><div><h3>Taking new clients</h3><p>Monthly reel packages and YouTube long-form for creators and brands.</p></div></li>
+        </ol>
+        <div class="tools reveal">
+          <span>Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>AI tools</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section section-alt" id="services">
+    <div class="container">
+      <p class="label mono reveal">V4 · Services</p>
+      <h2 class="h2" data-split>What I can edit for you</h2>
+      <div class="services">
+        <article class="svc reveal"><span class="mono">01</span><h3>Reels &amp; Shorts</h3><p>Hook-first vertical edits for Instagram, YouTube Shorts and Facebook.</p></article>
+        <article class="svc reveal"><span class="mono">02</span><h3>YouTube long-form</h3><p>Story structure, b-roll, zooms and pacing that hold watch time.</p></article>
+        <article class="svc reveal"><span class="mono">03</span><h3>Podcast clips</h3><p>The best moments from long podcasts, cut into ready-to-post shorts.</p></article>
+        <article class="svc reveal"><span class="mono">04</span><h3>Motion graphics</h3><p>Animated titles, text effects, charts and explainers in After Effects.</p></article>
+        <article class="svc reveal"><span class="mono">05</span><h3>Ads</h3><p>Short product and brand ads built to stop the scroll.</p></article>
+        <article class="svc reveal"><span class="mono">06</span><h3>Captions</h3><p>Word-by-word captions in English, Hindi and Hinglish.</p></article>
+        <article class="svc reveal"><span class="mono">07</span><h3>Thumbnails</h3><p>Click-worthy YouTube thumbnails made in Photoshop.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="container">
+      <p class="label mono reveal">V5 · Process</p>
+      <h2 class="h2" data-split>How we work together</h2>
+      <ol class="process">
+        <li class="reveal"><b>01</b><h3>Brief</h3><p>You send the footage, a reference reel if you have one, and your goal.</p></li>
+        <li class="reveal"><b>02</b><h3>Edit</h3><p>I cut the hook, pacing, captions, graphics and sound.</p></li>
+        <li class="reveal"><b>03</b><h3>Revisions</h3><p>You share notes and I fix them until it feels right.</p></li>
+        <li class="reveal"><b>04</b><h3>Delivery</h3><p>Final export in the format your platform needs, ready to post.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section section-alt" id="pricing">
+    <div class="container">
+      <p class="label mono reveal">V6 · Pricing</p>
+      <h2 class="h2" data-split>Simple pricing</h2>
+      <div class="pricing">
+        <article class="price-card reveal">
+          <p class="mono price-kicker">Short-form</p>
+          <h3>Reels &amp; Shorts</h3>
+          <div class="price-row"><span>Per reel</span><b>₹800</b></div>
+          <div class="price-row price-main"><span>Monthly · 20–25 reels</span><b>₹14,999<small>/month</small></b></div>
+          <p class="price-offer">Stay on the monthly plan the next month and get <strong>10% off</strong> (₹13,499).</p>
+          <ul><li>Hook, cuts and pacing</li><li>Captions and text animations</li><li>B-roll, SFX and music</li><li>9:16 export, ready to post</li></ul>
+          <a class="btn btn-accent" href="#contact" data-plan="Reels &amp; Shorts">Start with reels</a>
+        </article>
+        <article class="price-card reveal">
+          <p class="mono price-kicker">Long-form</p>
+          <h3>YouTube videos</h3>
+          <div class="price-row"><span>Per video</span><b>₹1,500–2,000</b></div>
+          <div class="price-row price-main"><span>Monthly · 10 videos</span><b>₹17,999<small>/month</small></b></div>
+          <p class="price-offer">Per-video price depends on length and how much b-roll and graphics it needs.</p>
+          <ul><li>Story structure and cuts</li><li>B-roll, zooms and graphics</li><li>Sound design and music</li><li>16:9 export, ready to upload</li></ul>
+          <a class="btn btn-accent" href="#contact" data-plan="YouTube videos">Start with YouTube</a>
+        </article>
+      </div>
+      <div class="terms reveal">
+        <h3>Prices are negotiable</h3>
+        <p>Every project is different. The final price depends on video length, raw footage, graphics, turnaround and how many videos you need each month. Terms and conditions apply, and I share them before we start. Message me and we'll work out a price that fits.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container faq-wrap">
+      <div>
+        <p class="label mono reveal">V7 · FAQ</p>
+        <h2 class="h2" data-split>Questions clients ask</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal"><summary>How do I send my footage?</summary><p>Share a Google Drive, WeTransfer or Dropbox link with the raw files and any reference reels you like.</p></details>
+        <details class="reveal"><summary>How long does an edit take?</summary><p>It depends on the length and the amount of graphics. I give you a delivery date before I start.</p></details>
+        <details class="reveal"><summary>Can you edit in Hindi or Hinglish?</summary><p>Yes. Many of my reels are Hinglish, with word-by-word captions.</p></details>
+        <details class="reveal"><summary>Do you add music and sound effects?</summary><p>Yes. Music, sound effects and audio clean-up are part of every edit.</p></details>
+        <details class="reveal"><summary>Can I ask for changes?</summary><p>Yes. Revisions are part of the process; we agree on them before we start.</p></details>
+        <details class="reveal"><summary>How do I pay?</summary><p>We agree on payment terms before the work starts. Message me on WhatsApp or email to discuss.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band" aria-label="Call to action">
+    <div class="cta-marquee mono" aria-hidden="true"><span>LET'S MAKE YOUR NEXT REEL GO VIRAL · LET'S MAKE YOUR NEXT REEL GO VIRAL · LET'S MAKE YOUR NEXT REEL GO VIRAL · </span><span>LET'S MAKE YOUR NEXT REEL GO VIRAL · LET'S MAKE YOUR NEXT REEL GO VIRAL · LET'S MAKE YOUR NEXT REEL GO VIRAL · </span></div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer class="section contact" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <p class="label mono reveal">V8 · Contact</p>
+        <h2 class="h2" data-split>Got footage? Let's talk.</h2>
+        <p class="lead reveal">Tell me about your channel and what you need. I usually reply on WhatsApp the same day.</p>
+        <div class="contact-links reveal">
+          <a class="ic ic-wa" href="https://wa.me/917890999875" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+          </a>
+          <a class="ic ic-mail" href="mailto:minmoydhara16@gmail.com" aria-label="Email (Gmail)" title="minmoydhara16@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+          </a>
+          <a class="ic ic-ig" href="https://www.instagram.com/minmoy.dhara/" target="_blank" rel="noopener" aria-label="Instagram" title="@minmoy.dhara">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="ic ic-in" href="https://www.linkedin.com/in/minmoy-dhara-8a3457135/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>
+          </a>
+        </div>
+      </div>
+      <form class="form reveal" id="contactForm" novalidate>
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Instagram / YouTube handle<input name="handle" placeholder="@yourpage"></label>
+        <label>What do you need?
+          <select name="plan"><option>Reels &amp; Shorts</option><option>YouTube videos</option><option>Podcast clips</option><option>Motion graphics</option><option>Ads</option><option>Thumbnails</option><option>Something else</option></select>
+        </label>
+        <label>Message<textarea name="message" rows="4" required placeholder="How many videos a month, your deadline, a reference reel..."></textarea></label>
+        <p class="form-error" role="alert" hidden>Please add your name and a short message.</p>
+        <div class="form-actions">
+          <button class="btn btn-accent" type="submit" value="wa">Send on WhatsApp</button>
+          <button class="btn btn-ghost" type="submit" value="mail">Send by email</button>
+        </div>
+      </form>
+    </div>
+    <div class="container footer-bottom mono">
+      <span><span class="rec"></span>Minmoy Dhara · Video Editor</span>
+      <span>© <span id="year"></span></span>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/917890999875?text=Hi%20Minmoy%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+  </a>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" aria-label="Close">×</button>
+      <video id="modalVideo" controls playsinline></video>
+      <div class="modal-info">
+        <p class="mono" id="modalViews"></p>
+        <h3 id="modalTitle"></h3>
+        <p id="modalMeta"></p>
+        <a id="modalLink" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Watch the original post</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
