@@ -36,12 +36,16 @@
       <a href="#work">Work</a><a href="#about">About</a><a href="#process">Process</a>
       <a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </div>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch light/dark mode">
-      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme"
+      title="Switch light/dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
       </svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
       </svg>
       <span class="theme-label-light">Light</span>
@@ -70,7 +74,8 @@
         </div>
       </div>
       <figure class="hero-photo skeleton reveal">
-        <img src="assets/hero-portrait.jpg" alt="Minmoy Dhara, video editor" width="800" height="1000" fetchpriority="high" decoding="async">
+        <img src="assets/hero-portrait.jpg" alt="Minmoy Dhara, video editor" width="800" height="1000"
+          fetchpriority="high" decoding="async">
         <figcaption class="mono">Video editor · India · Remote</figcaption>
       </figure>
     </div>
@@ -124,15 +129,15 @@
         <h2 class="h2" data-split>Raw footage in, scroll-stopper out</h2>
         <p class="lead reveal">Drag the handle to compare the raw camera file with the final edit for
           <strong>@apoorva_ppandey</strong> (119K views). Same clip, same moment: captions, b-roll, zooms, colour and
-          sound added.</p>
+          sound added.
+        </p>
         <button class="btn btn-ghost reveal" id="baPlay" data-play>Play both</button>
         <button class="btn btn-ghost reveal" id="baSound">Sound off</button>
       </div>
       <div class="ba skeleton reveal" id="ba" style="--x:50%">
-        <video id="baEdit" src="assets/video/ba_edit.mp4" poster="assets/video/apoorva_119K.jpg" muted loop playsinline
-          preload="none"></video>
-        <video id="baRaw" class="ba-raw" src="assets/video/ba_raw.mp4" muted loop playsinline
-          preload="none"></video>
+        <video id="baEdit" src="assets/video/final_video.mp4" poster="assets/video/apoorva_119K.jpg" muted loop
+          playsinline preload="none"></video>
+        <video id="baRaw" class="ba-raw" src="assets/video/IMG_8834.mp4" muted loop playsinline preload="none"></video>
         <span class="ba-tag ba-tag-l mono">RAW</span><span class="ba-tag ba-tag-r mono">EDIT</span>
         <div class="ba-line"><span></span></div>
         <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Compare raw and edit">
@@ -143,8 +148,8 @@
   <!-- ABOUT -->
   <section class="section" id="about">
     <div class="container about">
-      <figure class="about-photo skeleton reveal"><img src="assets/about.jpg" alt="Minmoy at his editing desk" width="800"
-          height="1000" loading="lazy" decoding="async"></figure>
+      <figure class="about-photo skeleton reveal"><img src="assets/about.jpg" alt="Minmoy at his editing desk"
+          width="800" height="1000" loading="lazy" decoding="async"></figure>
       <div>
         <p class="label mono reveal">About</p>
         <h2 class="h2" data-split>The editor behind the cuts</h2>
@@ -411,7 +416,8 @@
   <div class="modal" id="modal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" type="button" aria-label="Close">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round">
           <path d="M18 6L6 18M6 6l12 12" />
         </svg>
       </button>
