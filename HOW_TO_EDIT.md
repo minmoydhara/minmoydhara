@@ -54,7 +54,7 @@ Open the files in Notepad or VS Code, use **Ctrl+F** to find the text, change it
 
 **Change any text** (headline, bio, services, FAQ): edit `site/index.html`. Find the sentence and type over it.
 
-**Change prices**: in `site/index.html`, search for `₹14,999`, `₹800`, `₹17,999` or `₹1,500`.
+**Change prices**: in `site/index.html`, search for `₹800–1,200`, `Custom quote`, `₹17,999` or `₹1,500`.
 
 **Change phone, email or Instagram**: in `site/index.html`, search for `7890999875`, `minmoydhara16@gmail.com` or `minmoy.dhara`. The phone number also appears in `site/script.js` (contact form), so search there too.
 
