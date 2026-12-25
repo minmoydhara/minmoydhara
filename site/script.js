@@ -9,7 +9,11 @@ const REELS = [
   { key: 'sexetalks_1.1M', views: '1.1M', title: 'What You Should Know About Oral Sex', client: '@sexetalks', tag: 'Sex-ed' },
   { key: 'apoorva_119K', views: '119K', title: 'Health explainer reel', client: '@apoorva_ppandey', tag: 'Health' },
   { key: 'candice_56K', views: '56K', title: 'My Toxic Trait: A Whole Pot of Chole', client: 'Cooking with Candice', tag: 'Food', link: 'https://www.youtube.com/shorts/Pj2ib8gTvA4', note: 'Her channel grew from 0 to 17K subscribers.' },
+  { key: 'geekmonk_39K', views: '39K', title: 'B.Tech vs BCA in 2026', client: '@thegeekmonk1707', tag: 'Education' },
+  { key: 'geekmonk_29K', views: '29K', title: 'BCA Syllabus Explained', client: '@thegeekmonk1707', tag: 'Education' },
   { key: 'kavisha_15K', views: '15K', title: 'Tech reel', client: '@chao.tech_', tag: 'Tech' },
+  { key: 'geekmonk_3.3K', views: '3.3K', title: 'Start Learning AI Today', client: '@thegeekmonk1707', tag: 'Tech' },
+  { key: 'jayalaxmi_1.4K', views: '1.4K', title: 'Potato Corn Cheese Balls', client: '@homecookingwithjayalaxmi', tag: 'Food' },
 ];
 const V = k => `assets/video/${k}`;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -241,15 +245,6 @@ document.querySelectorAll('.reveal, [data-split]').forEach((el, i) => {
   if (el.classList.contains('reveal')) el.style.transitionDelay = `${(i % 4) * 70}ms`;
   io.observe(el);
 });
-
-// ---- Running timecode in the hero (HH:MM:SS:FF at 30fps)
-const tc = $('#timecode'), t0 = performance.now();
-(function tcTick() {
-  const f = Math.floor((performance.now() - t0) / (1000 / 30));
-  const p = n => String(n).padStart(2, '0');
-  tc.textContent = `${p(Math.floor(f / 108000))}:${p(Math.floor(f / 1800) % 60)}:${p(Math.floor(f / 30) % 60)}:${p(f % 30)}`;
-  requestAnimationFrame(tcTick);
-})();
 
 // ---- Smooth scrolling (Lenis from CDN; plain smooth scroll if it fails to load)
 let lenis = null;
